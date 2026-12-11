@@ -27,9 +27,10 @@
 🐳 [Airline Tweet Sentiment API – Docker Hub](https://hub.docker.com/repository/docker/tirthdabhi/airline-tweet-sentiment-api/general)
 
 ---
+
 ## 📌 Overview
 
-Airline Tweet Sentiment Analysis is a Natural Language Processing (NLP) project that analyzes customer opinions about different airlines through tweets.
+Airline Tweet Sentiment Analysis is an end-to-end Natural Language Processing (NLP) project that analyzes customer opinions about different airlines through tweets.
 
 The project classifies tweets into three sentiment categories:
 
@@ -37,27 +38,24 @@ The project classifies tweets into three sentiment categories:
 - **Neutral** 😐
 - **Positive** 😊
 
-The main objective is to understand customer satisfaction and identify negative feedback using Machine Learning and NLP techniques.
+The main objective is to understand customer satisfaction and identify negative feedback using Natural Language Processing and Machine Learning techniques.
 
-This project includes data cleaning, Exploratory Data Analysis (EDA), text preprocessing, feature extraction, model training, hyperparameter tuning, and model evaluation.
+The project covers the complete NLP workflow, including data cleaning, Exploratory Data Analysis (EDA), text preprocessing, TF-IDF vectorization, model training, comparison, and evaluation.
 
-Additionally, a Streamlit application provides an interactive interface for sentiment prediction, while FastAPI exposes the trained model through a REST API. The API is containerized using Docker and published on Docker Hub.
+Additionally, the trained model is deployed through an interactive Streamlit application and a FastAPI REST API. The API is containerized using Docker and published on Docker Hub.
 
-## 🎯 Project Objectives
+## 🎯 Key Features
 
-- Perform Exploratory Data Analysis (EDA) on airline tweets.
-- Understand customer sentiment distribution.
-- Clean and preprocess textual data.
-- Perform tokenization and text normalization.
-- Apply stemming and lemmatization.
-- Convert text into numerical features using TF-IDF.
-- Train and compare multiple Machine Learning models.
-- Optimize model parameters using GridSearchCV.
-- Evaluate model performance using classification metrics.
-- Visualize model performance using a confusion matrix.
-- Build an interactive Streamlit application.
-- Develop a REST API using FastAPI.
-- Containerize the API using Docker.
+- Exploratory Data Analysis of airline tweets.
+- Text cleaning and preprocessing.
+- Text feature extraction using TF-IDF.
+- Multiclass sentiment classification.
+- Training and comparison of Machine Learning models.
+- Model evaluation using classification metrics.
+- Interactive sentiment prediction using Streamlit.
+- REST API development using FastAPI.
+- Docker-based API deployment.
+- Docker image published on Docker Hub.
 
 ## 📂 Dataset Information
 
@@ -77,46 +75,46 @@ For sentiment classification, the following two columns were selected:
 
 After removing duplicate tweets, the dataset contains **14,427 records**.
 
+### Sentiment Distribution
+
+| Sentiment | Records | Percentage |
+|---|---:|---:|
+| Negative | 9,080 | 62.94% |
+| Neutral | 3,057 | 21.19% |
+| Positive | 2,290 | 15.87% |
+| **Total** | **14,427** | **100%** |
+
 ## ⚙️ NLP & Machine Learning Workflow
 
 ```text
 Dataset Collection
-        |
+       |
 Data Cleaning
-        |
+       |
 Exploratory Data Analysis (EDA)
-        |
+       |
 Text Preprocessing
-        |
-Tokenization
-        |
-Stopword Removal
-        |
-Stemming & Lemmatization
-        |
-TF-IDF Feature Extraction
-        |
+       |
+Text Vectorization (TF-IDF)
+       |
 Train-Test Split
-        |
+       |
 Model Training
-        |
+       |
 Model Comparison
-        |
-Hyperparameter Tuning
-        |
-Final Model Selection
-        |
+       |
 Model Evaluation
-        |
+       |
 Model Serialization (Joblib)
-        |
-   +--------------------+
-   |                    |
-Streamlit App       FastAPI App
-                         |
-                       Docker
-                         |
-                      Docker Hub
+       |
+       +------------------------+
+       |                        |
+  Streamlit App             FastAPI App
+  Interactive UI              REST API
+                                  |
+                                Docker
+                                  |
+                              Docker Hub
 ```
 
 ## 📊 Exploratory Data Analysis (EDA)
@@ -128,134 +126,64 @@ Key analysis includes:
 - Sentiment distribution.
 - Tweet length distribution.
 - Most frequently used words.
-- Positive, negative and neutral word clouds.
-- Visualization of customer feedback patterns.
-
-### Sentiment Distribution
-
-| Sentiment | Records | Percentage |
-|---|---:|---:|
-| Negative | 9,080 | 62.94% |
-| Neutral | 3,057 | 21.19% |
-| Positive | 2,290 | 15.87% |
-| **Total** | **14,427** | **100%** |
-
-### WordCloud Analysis
-
-WordCloud visualization was used to identify frequently occurring words in airline customer feedback.
-
-Separate WordClouds were generated for positive, neutral and negative tweets.
+- Customer feedback patterns.
+- Visualization of tweet characteristics.
 
 ## 🧹 Text Preprocessing
 
-Text preprocessing helps convert raw tweets into a cleaner format suitable for NLP tasks.
+Text preprocessing helps convert raw tweets into a clean format suitable for Machine Learning algorithms.
 
-The notebook includes the following preprocessing steps:
+The preprocessing workflow includes:
 
 - Converting text into lowercase.
 - Removing URLs.
-- Removing user mentions.
-- Removing hashtag symbols.
-- Removing special characters and numbers.
-- Removing unnecessary spaces.
-- Tokenization.
-- Stopword removal.
-- Stemming using PorterStemmer.
-- Lemmatization using WordNetLemmatizer.
-
-**Note:** The final model pipeline applies the `clean_text` function before TF-IDF vectorization. The separately generated stopword-removed, stemmed and lemmatized text columns are used for preprocessing exploration and are not directly used as the final model's input.
+- Removing unnecessary characters.
+- Removing punctuation and special characters.
+- Removing stopwords.
+- Cleaning unnecessary spaces.
+- Preparing text for feature extraction.
 
 ## 🤖 Model Development
 
-Three Machine Learning classification algorithms were trained and compared.
+Multiple Machine Learning classification algorithms were trained and compared to identify a suitable model for sentiment classification.
 
-### Models Evaluated
+Models evaluated include:
 
-1. Multinomial Naive Bayes
-2. Logistic Regression
-3. Linear Support Vector Machine (Linear SVM)
+- Multinomial Naive Bayes.
+- Logistic Regression.
+- Other classification models evaluated in the notebook.
 
-### Text Vectorization
+### Text Vectorization – TF-IDF
 
-**TF-IDF (Term Frequency-Inverse Document Frequency)** was used to convert tweet text into numerical features.
+**TF-IDF (Term Frequency-Inverse Document Frequency)** is used to convert textual data into numerical features that Machine Learning algorithms can understand.
 
-Configuration:
-
-- Maximum Features: 60,000
-- N-gram Range: (1, 2)
-- Sublinear TF: True
-
-### Hyperparameter Tuning
-
-GridSearchCV was used to optimize model parameters with 5-fold cross-validation.
-
-Best parameters obtained:
-
-| Model | Best Parameters |
-|---|---|
-| Naive Bayes | alpha = 0.1 |
-| Logistic Regression | C = 5 |
-| Linear SVM | C = 0.5 |
-
-The best TF-IDF configuration for all three models was 60,000 features with an n-gram range of (1, 2).
-
-### Model Comparison
-
-After hyperparameter tuning, all three models were evaluated on the test dataset.
-
-| Model | Test Accuracy |
-|---|---:|
-| Multinomial Naive Bayes | 77.30% |
-| Logistic Regression | **80.84%** |
-| Linear SVM | 80.80% |
-
-**Best Model: Logistic Regression**
-
-Logistic Regression achieved the highest test accuracy and was selected as the final model.
+It assigns importance to words based on their frequency in a document and across the document collection.
 
 ## 📈 Model Evaluation
 
-The final Logistic Regression model was evaluated using a classification report and confusion matrix.
+The models were evaluated using standard classification metrics:
 
-### Classification Report
+| Metric | Purpose |
+|---|---|
+| Accuracy | Measures overall prediction correctness |
+| Precision | Measures the correctness of positive predictions for each class |
+| Recall | Measures how many actual samples are correctly identified |
+| F1-Score | Harmonic mean of precision and recall |
+| Confusion Matrix | Visualizes correct and incorrect predictions |
 
-| Sentiment | Precision | Recall | F1-Score | Support |
-|---|---:|---:|---:|---:|
-| Negative | 0.87 | 0.89 | 0.88 | 1816 |
-| Neutral | 0.66 | 0.61 | 0.63 | 612 |
-| Positive | 0.75 | 0.75 | 0.75 | 458 |
+### Sentiment Classification
 
-### Overall Performance
+The model predicts three sentiment categories:
 
-| Metric | Score |
-|---|---:|
-| Accuracy | **80.84%** |
-| Macro Precision | 0.76 |
-| Macro Recall | 0.75 |
-| Macro F1-Score | 0.75 |
-| Weighted Precision | 0.81 |
-| Weighted Recall | 0.81 |
-| Weighted F1-Score | 0.81 |
+| Class | Description |
+|---|---|
+| Negative | Negative customer feedback |
+| Neutral | Neutral customer feedback |
+| Positive | Positive customer feedback |
 
-### Confusion Matrix
+The confusion matrix helps analyze classification errors and understand how effectively the model distinguishes between different sentiment categories.
 
-The confusion matrix shows the actual and predicted sentiment classifications.
-
-| Actual / Predicted | Negative | Neutral | Positive |
-|---|---:|---:|---:|
-| Negative | 1615 | 148 | 53 |
-| Neutral | 177 | 374 | 61 |
-| Positive | 69 | 45 | 344 |
-
-### Key Findings
-
-- Achieved 80.84% test accuracy.
-- Correctly identified 89% of actual negative tweets.
-- Achieved an F1-score of 0.88 for negative sentiment.
-- Logistic Regression performed slightly better than Linear SVM.
-- GridSearchCV helped optimize model hyperparameters.
-
-## 🖥️ Streamlit Application
+## 🖥️ Streamlit Application Screenshot
 
 The Streamlit application provides an interactive interface for analyzing airline tweet sentiments.
 
@@ -277,47 +205,50 @@ The Streamlit application provides an interactive interface for analyzing airlin
   <img src="images/model_info.png" width="100%" alt="Model Information"/>
 </p>
 
-## 🚀 Model Deployment
+**Live Application:** [Open Streamlit App](https://airline-tweet-sentiment-nlp-izqczwhmlozd6nohge3vcl.streamlit.app/)
 
-The trained NLP model is integrated into two applications.
+**Deployment Platform:** Streamlit Community Cloud
 
-### 1. Streamlit Application
+## 🚀 FastAPI REST API
 
-- Interactive user interface.
-- Accepts custom tweet input.
-- Displays predicted sentiment.
-- Provides model information and visualizations.
+The trained NLP model is integrated with FastAPI to provide sentiment prediction through a REST API.
 
-### 2. FastAPI Application
+Key features:
 
-- Provides a REST API for sentiment prediction.
 - Accepts tweet text as input.
 - Returns the predicted sentiment.
-- Provides interactive API documentation through Swagger UI.
+- Provides REST API endpoints.
+- Interactive API documentation through Swagger UI.
+
+### Access API Documentation
+
+After running the API locally, open:
+
+```text
+http://localhost:8000/docs
+```
 
 ## 🐳 Docker Deployment
 
-The FastAPI application is containerized using Docker to make deployment and execution easier across different environments.
+The FastAPI application is containerized using Docker to simplify deployment and execution across different environments.
 
 **Docker Hub Repository:**
 
-[Airline Tweet Sentiment API - Docker Hub](https://hub.docker.com/repository/docker/tirthdabhi/airline-tweet-sentiment-api/general)
+[Airline Tweet Sentiment API – Docker Hub](https://hub.docker.com/repository/docker/tirthdabhi/airline-tweet-sentiment-api/general)
 
-### Pull the Docker Image
+### Pull Docker Image
 
 ```bash
 docker pull tirthdabhi/airline-tweet-sentiment-api:latest
 ```
 
-### Run the Docker Container
+### Run Docker Container
 
 ```bash
 docker run -d -p 8000:8000 --name airline-sentiment-api tirthdabhi/airline-tweet-sentiment-api:latest
 ```
 
-### Access API Documentation
-
-Open your browser:
+### Access Swagger UI
 
 ```text
 http://localhost:8000/docs
@@ -329,19 +260,17 @@ You can use Swagger UI to test the sentiment prediction endpoint.
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming Language | Python |
 | Data Analysis | Pandas, NumPy |
 | Data Visualization | Matplotlib, Seaborn |
-| Natural Language Processing | NLTK, Text Preprocessing, TF-IDF |
+| Natural Language Processing | Text Preprocessing, TF-IDF |
 | Machine Learning | Scikit-learn |
-| Model Optimization | GridSearchCV |
-| Dashboard | Streamlit |
+| Dashboard Development | Streamlit |
 | API Development | FastAPI |
 | Model Serialization | Joblib |
 | Containerization | Docker |
-| Development Tools | Jupyter Notebook, VS Code |
-| Version Control | Git, GitHub |
 | Image Repository | Docker Hub |
+| Development Tools | Jupyter Notebook, VS Code, Git, GitHub |
 
 ## 📁 Project Structure
 
@@ -376,13 +305,13 @@ Airline-Tweet-Sentiment-NLP/
 git clone https://github.com/tirth-dabhi16/Airline-Tweet-Sentiment-NLP.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Airline-Tweet-Sentiment-NLP
 ```
 
-### 3. Create a Virtual Environment
+### 3. Create a Virtual Environment (Optional)
 
 ```bash
 python -m venv venv
@@ -414,7 +343,7 @@ streamlit run frontend/app.py
 uvicorn backend.main:app --reload
 ```
 
-### 7. Access API Documentation
+### 7. Access the API Documentation
 
 ```text
 http://127.0.0.1:8000/docs
