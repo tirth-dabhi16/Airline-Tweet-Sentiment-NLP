@@ -259,7 +259,7 @@ The Streamlit application provides an interactive interface for analyzing airlin
 ### 🔮 Tweet Sentiment Prediction
 
 <p align="center">
-  <img src="images/sentiment_prediction.png" width="100%" alt="Sentiment Prediction"/>
+  <img src="images/sentiment prediction.png" width="100%" alt="Sentiment Prediction"/>
 </p>
 
 ### 📊 Model Information
