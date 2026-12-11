@@ -1,4 +1,4 @@
-# ✈️ Airline Tweet Sentiment Analysis
+# ✈️ Airline Tweet Sentiment Intelligence System
 
 <p align="center">
   <b>An End-to-End Natural Language Processing (NLP) Project with Streamlit, FastAPI & Docker</b>
@@ -14,6 +14,19 @@
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
 </p>
 
+---
+
+## 🌐 Live Demo
+
+**Try the deployed application:**
+
+🚀 [Airline Tweet Sentiment Analysis – Streamlit Community Cloud](https://airline-tweet-sentiment-nlp-izqczwhmlozd6nohge3vcl.streamlit.app/)
+
+**Docker Hub Repository:**
+
+🐳 [Airline Tweet Sentiment API – Docker Hub](https://hub.docker.com/repository/docker/tirthdabhi/airline-tweet-sentiment-api/general)
+
+---
 ## 📌 Overview
 
 Airline Tweet Sentiment Analysis is a Natural Language Processing (NLP) project that analyzes customer opinions about different airlines through tweets.
@@ -63,15 +76,6 @@ For sentiment classification, the following two columns were selected:
 - `airline_sentiment`
 
 After removing duplicate tweets, the dataset contains **14,427 records**.
-
-### Sentiment Distribution
-
-| Sentiment | Records | Percentage |
-|---|---:|---:|
-| Negative | 9,080 | 62.94% |
-| Neutral | 3,057 | 21.19% |
-| Positive | 2,290 | 15.87% |
-| **Total** | **14,427** | **100%** |
 
 ## ⚙️ NLP & Machine Learning Workflow
 
@@ -129,7 +133,12 @@ Key analysis includes:
 
 ### Sentiment Distribution
 
-The dataset contains more negative tweets than neutral and positive tweets.
+| Sentiment | Records | Percentage |
+|---|---:|---:|
+| Negative | 9,080 | 62.94% |
+| Neutral | 3,057 | 21.19% |
+| Positive | 2,290 | 15.87% |
+| **Total** | **14,427** | **100%** |
 
 ### WordCloud Analysis
 
@@ -350,7 +359,7 @@ Airline-Tweet-Sentiment-NLP/
 ├── images/
 │   ├── dashboard.png
 │   ├── model_info.png
-│   └── sentiment_prediction.png
+│   └── sentiment prediction.png
 │
 ├── tweet_sentiment_model.pkl
 │
